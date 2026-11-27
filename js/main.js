@@ -141,12 +141,14 @@
     var mobileActiveClasses = [
       "text-light-primary",
       "dark:text-dark-primary",
-      "bg-light-secondary-container/30",
-      "dark:bg-dark-secondary-container/30",
+      "bg-light-secondary-container/35",
+      "dark:bg-dark-secondary-container/35",
     ];
     var mobileInactiveClasses = [
       "text-light-on-surface-variant",
       "dark:text-dark-on-surface-variant",
+      "hover:bg-light-surface-container-low",
+      "dark:hover:bg-dark-surface-container-high",
     ];
 
     function setActiveSection(activeId) {
@@ -182,7 +184,7 @@
         });
       },
       {
-        rootMargin: "-35% 0px -55% 0px",
+        rootMargin: "-25% 0px -45% 0px",
         threshold: 0,
       }
     );
@@ -190,6 +192,21 @@
     sections.forEach(function (section) {
       observer.observe(section);
     });
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (window.scrollY <= 40) {
+          setActiveSection(sections[0].id);
+        } else if (
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 40
+        ) {
+          setActiveSection(sections[sections.length - 1].id);
+        }
+      },
+      { passive: true }
+    );
   }
 
   function initCopyEmail() {

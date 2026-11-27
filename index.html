@@ -51,15 +51,18 @@
       </div>
 
       <!-- Floating Pill Navigation -->
-      <header id="site-header" class="fixed top-4 inset-x-0 z-40 px-page-margin">
+      <header
+        id="site-header"
+        class="fixed top-3 sm:top-4 inset-x-0 z-40 px-4 sm:px-page-margin"
+      >
         <div class="mx-auto max-w-6xl">
           <nav
             aria-label="Navigasi utama"
-            class="flex items-center justify-between rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container/95 backdrop-blur-md px-6 py-3 border border-light-outline-variant/30 dark:border-dark-outline-variant/40 shadow-sm"
+            class="flex items-center justify-between gap-3 rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container/95 backdrop-blur-md px-4 sm:px-6 py-2.5 sm:py-3 border border-light-outline-variant/30 dark:border-dark-outline-variant/40 shadow-sm"
           >
             <a
               href="#beranda"
-              class="flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-full"
+              class="flex items-center gap-1 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-full"
             >
               <span
                 class="font-headline text-headline-md text-light-primary dark:text-dark-primary"
@@ -86,7 +89,6 @@
                   >Tentang Saya</a
                 >
               </li>
-              
               <li>
                 <a
                   href="#kontak"
@@ -97,13 +99,13 @@
               </li>
             </ul>
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
               <!-- Theme Toggle Button -->
               <button
                 id="theme-toggle-btn"
                 type="button"
                 aria-label="Aktifkan mode gelap"
-                class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/40 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container/50 dark:hover:bg-dark-secondary-container/50 hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+                class="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/40 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container/50 dark:hover:bg-dark-secondary-container/50 hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
               >
                 <i
                   id="theme-icon-moon"
@@ -113,15 +115,15 @@
                 <i
                   id="theme-icon-sun"
                   class="hidden fa-solid fa-sun text-sm"
-                  aria-hidden="false"
+                  aria-hidden="true"
                 ></i>
               </button>
 
-              <!-- Quick Contact Button -->
+              <!-- Quick Contact Button (Desktop) -->
               <a
                 href="#kontak"
                 aria-label="Menuju bagian kontak"
-                class="hidden md:inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/40 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container/50 dark:hover:bg-dark-secondary-container/50 hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+                class="hidden md:inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/40 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container/50 dark:hover:bg-dark-secondary-container/50 hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
               >
                 <i class="fa-solid fa-envelope text-sm" aria-hidden="true"></i>
               </a>
@@ -133,11 +135,11 @@
                 aria-label="Buka menu navigasi"
                 aria-expanded="false"
                 aria-controls="mobile-menu-panel"
-                class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/50 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container/40 dark:hover:bg-dark-secondary-container/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+                class="md:hidden inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/50 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container/40 dark:hover:bg-dark-secondary-container/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
               >
                 <i
                   id="menu-icon-open"
-                  class="fa-solid fa-bars text-base"
+                  class="fa-solid fa-bars text-sm"
                   aria-hidden="true"
                 ></i>
                 <i
@@ -152,40 +154,38 @@
           <!-- Mobile Dropdown Nav -->
           <div
             id="mobile-menu-panel"
-            class="hidden md:hidden mt-2 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container p-4 border border-light-outline-variant/40 dark:border-dark-outline-variant/50 shadow-md"
+            class="hidden md:hidden mt-2.5 rounded-xl bg-light-surface-container-lowest/95 dark:bg-dark-surface-container/95 backdrop-blur-md p-2.5 border border-light-outline-variant/40 dark:border-dark-outline-variant/50 shadow-lg"
           >
-            <ul class="flex flex-col gap-2">
+            <ul class="flex flex-col gap-1">
               <li>
                 <a
                   href="#beranda"
                   data-mobile-nav-link="beranda"
-                  class="block rounded-md px-3 py-2 font-body text-label-lg text-light-primary dark:text-dark-primary bg-light-secondary-container/30 dark:bg-dark-secondary-container/30"
-                  >Beranda</a
+                  class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 font-body text-label-lg text-light-primary dark:text-dark-primary bg-light-secondary-container/35 dark:bg-dark-secondary-container/35 transition-colors duration-state-change ease-state-change"
                 >
+                  <i class="fa-solid fa-house fa-fw text-sm" aria-hidden="true"></i>
+                  <span>Beranda</span>
+                </a>
               </li>
               <li>
                 <a
                   href="#tentang"
                   data-mobile-nav-link="tentang"
-                  class="block rounded-md px-3 py-2 font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"
-                  >Tentang Saya</a
+                  class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change"
                 >
-              </li>
-              <li>
-                <a
-                  href="#latar-belakang"
-                  data-mobile-nav-link="latar-belakang"
-                  class="block rounded-md px-3 py-2 font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"
-                  >Latar Belakang</a
-                >
+                  <i class="fa-solid fa-user fa-fw text-sm" aria-hidden="true"></i>
+                  <span>Tentang Saya</span>
+                </a>
               </li>
               <li>
                 <a
                   href="#kontak"
                   data-mobile-nav-link="kontak"
-                  class="block rounded-md px-3 py-2 font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"
-                  >Kontak</a
+                  class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change"
                 >
+                  <i class="fa-solid fa-envelope fa-fw text-sm" aria-hidden="true"></i>
+                  <span>Kontak</span>
+                </a>
               </li>
             </ul>
           </div>

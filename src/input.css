@@ -250,3 +250,14 @@
     }
   }
 }
+
+/* Ensure Tailwind .hidden utility overrides unlayered Font Awesome display rules */
+.fa.hidden,
+.fas.hidden,
+.far.hidden,
+.fab.hidden,
+.fa-solid.hidden,
+.fa-regular.hidden,
+.fa-brands.hidden {
+  display: none;
+}
