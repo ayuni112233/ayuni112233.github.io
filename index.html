@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="Qurrah A'Yuni Al-Habibah"
+      content="Profil mahasiswa S1 Sistem Informasi Semester 3 — Ayuni, Universitas Hasyim Asy'ari (UNHASY)"
+    />
+    <title>Qurrah A'Yuni Al-Habibah</title>
+    <script>
+      try {
+        if (localStorage.getItem("ayuni-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (_) {}
+    </script>
+    <link
+      rel="stylesheet"
+      href="./assets/fontawesome/css/fontawesome.min.css"
+    />
+    <link rel="stylesheet" href="./assets/fontawesome/css/solid.min.css" />
+    <link rel="stylesheet" href="./assets/fontawesome/css/brands.min.css" />
+    <link rel="stylesheet" href="./css/output.css" />
+    <script src="./js/main.js" defer></script>
+  </head>
+  <body
+    class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change"
+  >
+    <div class="min-h-screen flex flex-col relative overflow-x-hidden">
+      <!-- Subtle Floating Bokeh Circles -->
+      <div
+        class="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div
+          class="absolute top-12 left-10 h-10 w-10 rounded-full bg-light-secondary-container/45 dark:bg-dark-secondary-container/25"
+        ></div>
+        <div
+          class="absolute top-28 right-1/3 h-8 w-8 rounded-full bg-light-secondary-container/35 dark:bg-dark-secondary-container/20"
+        ></div>
+        <div
+          class="absolute top-64 left-1/4 h-12 w-12 rounded-full bg-light-secondary-container/30 dark:bg-dark-secondary-container/20"
+        ></div>
+        <div
+          class="absolute top-40 right-16 h-14 w-14 rounded-full bg-light-secondary-container/40 dark:bg-dark-secondary-container/25"
+        ></div>
+        <div
+          class="absolute top-96 right-24 h-9 w-9 rounded-full bg-light-secondary-container/35 dark:bg-dark-secondary-container/20"
+        ></div>
+      </div>
+
+      <!-- Floating Pill Navigation -->
+      <header id="site-header" class="fixed top-4 inset-x-0 z-40 px-page-margin">
+        <div class="mx-auto max-w-6xl">
+          <nav
+            aria-label="Navigasi utama"
+            class="flex items-center justify-between rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container/95 backdrop-blur-md px-6 py-3 border border-light-outline-variant/30 dark:border-dark-outline-variant/40 shadow-sm"
+          >
+            <a
+              href="#beranda"
+              class="flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-full"
+            >
+              <span
+                class="font-headline text-headline-md text-light-primary dark:text-dark-primary"
+                >Ayuni<span class="text-light-on-surface dark:text-dark-on-surface"
+                  >.</span
+                ></span
+              >
+            </a>
+
+            <ul class="hidden md:flex items-center gap-8">
+              <li>
+                <a
+                  href="#beranda"
+                  data-nav-link="beranda"
+                  class="font-body text-label-lg text-light-primary dark:text-dark-primary transition-colors duration-state-change ease-state-change hover:text-light-primary-container dark:hover:text-dark-primary-container"
+                  >Beranda</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#tentang"
+                  data-nav-link="tentang"
+                  class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-light-primary dark:hover:text-dark-primary"
+                  >Tentang Saya</a
+                >
+              </li>
+              
+              <li>
+                <a
+                  href="#kontak"
+                  data-nav-link="kontak"
+                  class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-light-primary dark:hover:text-dark-primary"
+                  >Kontak</a
+                >
+              </li>
+            </ul>
+
+            <div class="flex items-center gap-2">
+              <!-- Theme Toggle Button -->
+              <button
+                id="theme-toggle-btn"
+                type="button"
+                aria-label="Aktifkan mode gelap"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/40 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container/50 dark:hover:bg-dark-secondary-container/50 hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+              >
+                <i
+                  id="theme-icon-moon"
+                  class="fa-solid fa-moon text-sm"
+                  aria-hidden="true"
+                ></i>
+                <i
+                  id="theme-icon-sun"
+                  class="hidden fa-solid fa-sun text-sm"
+                  aria-hidden="false"
+                ></i>
+              </button>
+
+              <!-- Quick Contact Button -->
+              <a
+                href="#kontak"
+                aria-label="Menuju bagian kontak"
+                class="hidden md:inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/40 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container/50 dark:hover:bg-dark-secondary-container/50 hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+              >
+                <i class="fa-solid fa-envelope text-sm" aria-hidden="true"></i>
+              </a>
+
+              <!-- Mobile Navigation Toggle -->
+              <button
+                id="mobile-menu-btn"
+                type="button"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false"
+                aria-controls="mobile-menu-panel"
+                class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/50 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container/40 dark:hover:bg-dark-secondary-container/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+              >
+                <i
+                  id="menu-icon-open"
+                  class="fa-solid fa-bars text-base"
+                  aria-hidden="true"
+                ></i>
+                <i
+                  id="menu-icon-close"
+                  class="hidden fa-solid fa-xmark text-base"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </div>
+          </nav>
+
+          <!-- Mobile Dropdown Nav -->
+          <div
+            id="mobile-menu-panel"
+            class="hidden md:hidden mt-2 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container p-4 border border-light-outline-variant/40 dark:border-dark-outline-variant/50 shadow-md"
+          >
+            <ul class="flex flex-col gap-2">
+              <li>
+                <a
+                  href="#beranda"
+                  data-mobile-nav-link="beranda"
+                  class="block rounded-md px-3 py-2 font-body text-label-lg text-light-primary dark:text-dark-primary bg-light-secondary-container/30 dark:bg-dark-secondary-container/30"
+                  >Beranda</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#tentang"
+                  data-mobile-nav-link="tentang"
+                  class="block rounded-md px-3 py-2 font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"
+                  >Tentang Saya</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#latar-belakang"
+                  data-mobile-nav-link="latar-belakang"
+                  class="block rounded-md px-3 py-2 font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"
+                  >Latar Belakang</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#kontak"
+                  data-mobile-nav-link="kontak"
+                  class="block rounded-md px-3 py-2 font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"
+                  >Kontak</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 relative z-10">
+        <!-- Hero Section -->
+        <section id="beranda" class="px-page-margin pt-28 md:pt-32 pb-10">
+          <div class="mx-auto max-w-6xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
+              <div class="lg:col-span-7 flex flex-col items-start gap-5">
+                <h1
+                  class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                >
+                  Halo, saya Ayuni<br />
+                  <span class="text-light-primary dark:text-dark-primary"
+                    >Sistem Informasi</span
+                  >
+                </h1>
+
+                <p
+                  class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty"
+                >
+                  Mahasiswa S1 Sistem Informasi Semester 3 di Universitas
+                  Hasyim Asy'ari yang tertarik pada analisis proses bisnis,
+                  perancangan basis data, dan pengembangan web responsif.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                  <a
+                    href="#latar-belakang"
+                    class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary dark:bg-dark-primary px-6 py-3 text-light-on-primary dark:text-dark-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-surface"
+                  >
+                    <i
+                      class="fa-solid fa-file-lines text-sm"
+                      aria-hidden="true"
+                    ></i>
+                    <span class="font-body text-label-lg">Latar Belakang</span>
+                  </a>
+
+                  <a
+                    href="#kontak"
+                    class="inline-flex items-center justify-center gap-2 rounded-full border border-light-primary dark:border-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-6 py-3 text-light-primary dark:text-dark-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container/40 dark:hover:bg-dark-secondary-container/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-surface"
+                  >
+                    <span class="font-body text-label-lg">Hubungi Saya</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right: Circular Avatar with Glowing Ring + Orbiting Icon Badges -->
+              <div class="lg:col-span-5 flex justify-center">
+                <div class="relative flex items-center justify-center p-8">
+                  <div
+                    class="rounded-full border-4 border-light-primary/40 dark:border-dark-primary/40 bg-light-surface-container-lowest dark:bg-dark-surface-container p-2 shadow-lg"
+                  >
+                    <div
+                      class="h-64 w-64 sm:h-72 sm:w-72 overflow-hidden rounded-full bg-light-secondary-container/50 dark:bg-dark-secondary-container/40"
+                    >
+                      <img
+                        src="./foto1.jpeg"
+                        alt="Foto Ayuni, mahasiswa Sistem Informasi"
+                        class="h-full w-full object-cover object-center"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Orbiting Icon Badges -->
+                  <span
+                    class="hidden sm:inline-flex absolute top-4 left-12 h-11 w-11 items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/50 shadow-md text-light-primary dark:text-dark-primary"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-database text-base"></i>
+                  </span>
+                  <span
+                    class="hidden sm:inline-flex absolute top-8 right-6 h-11 w-11 items-center justify-center rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-md"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-code text-base"></i>
+                  </span>
+                  <span
+                    class="hidden sm:inline-flex absolute top-1/2 -left-1 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/50 shadow-md text-light-primary dark:text-dark-primary"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-sitemap text-base"></i>
+                  </span>
+                  <span
+                    class="hidden sm:inline-flex absolute top-1/2 -right-1 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/50 shadow-md text-light-primary dark:text-dark-primary"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-pen-ruler text-base"></i>
+                  </span>
+                  <span
+                    class="hidden sm:inline-flex absolute bottom-6 left-10 h-11 w-11 items-center justify-center rounded-lg bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shadow-md"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-terminal text-base"></i>
+                  </span>
+                  <span
+                    class="hidden sm:inline-flex absolute bottom-6 right-12 h-11 w-11 items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/50 shadow-md text-light-primary dark:text-dark-primary"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-chart-column text-base"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Horizontal Tech/Skill Strip -->
+            <div
+              class="mt-10 rounded-lg bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 px-6 py-4 border border-light-outline-variant/30 dark:border-dark-outline-variant/40 shadow-sm"
+            >
+              <div
+                class="flex flex-wrap items-center justify-center lg:justify-between gap-4"
+              >
+                <span
+                  class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high px-4 py-1.5 text-light-on-surface dark:text-dark-on-surface"
+                >
+                  <i
+                    class="fa-solid fa-database text-sm text-light-primary dark:text-dark-primary"
+                    aria-hidden="true"
+                  ></i>
+                  <span class="font-body text-label-md"
+                    >SQL &amp; Basis Data</span
+                  >
+                </span>
+                <span
+                  class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high px-4 py-1.5 text-light-on-surface dark:text-dark-on-surface"
+                >
+                  <i
+                    class="fa-solid fa-sitemap text-sm text-light-primary dark:text-dark-primary"
+                    aria-hidden="true"
+                  ></i>
+                  <span class="font-body text-label-md">Analisis Sistem</span>
+                </span>
+                <span
+                  class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high px-4 py-1.5 text-light-on-surface dark:text-dark-on-surface"
+                >
+                  <i
+                    class="fa-solid fa-code text-sm text-light-primary dark:text-dark-primary"
+                    aria-hidden="true"
+                  ></i>
+                  <span class="font-body text-label-md">HTML &amp; CSS</span>
+                </span>
+                <span
+                  class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high px-4 py-1.5 text-light-on-surface dark:text-dark-on-surface"
+                >
+                  <i
+                    class="fa-solid fa-pen-ruler text-sm text-light-primary dark:text-dark-primary"
+                    aria-hidden="true"
+                  ></i>
+                  <span class="font-body text-label-md">Figma UI/UX</span>
+                </span>
+                <span
+                  class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high px-4 py-1.5 text-light-on-surface dark:text-dark-on-surface"
+                >
+                  <i
+                    class="fa-solid fa-chart-column text-sm text-light-primary dark:text-dark-primary"
+                    aria-hidden="true"
+                  ></i>
+                  <span class="font-body text-label-md">BPMN &amp; ERD</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="tentang" class="px-page-margin py-section">
+          <div class="mx-auto max-w-6xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
+              <!-- Left: Tall Oval Portrait Frame with Double Ring -->
+              <div class="lg:col-span-5 flex justify-center">
+                <div
+                  class="rounded-full border border-dashed border-light-primary/40 dark:border-dark-primary/40 p-4"
+                >
+                  <div
+                    class="rounded-full border-2 border-light-primary/45 dark:border-dark-primary/45 bg-light-surface-container-lowest dark:bg-dark-surface-container p-3 shadow-md"
+                  >
+                    <div
+                      class="h-96 w-64 overflow-hidden rounded-full bg-light-secondary-container/40 dark:bg-dark-secondary-container/30"
+                    >
+                      <img
+                        src="./foto2.jpeg"
+                        alt="Potret Ayuni"
+                        class="h-full w-full object-cover object-center"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Bio & Quick Stats -->
+              <div class="lg:col-span-7 flex flex-col items-start gap-6">
+                <h2
+                  class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                >
+                  Tentang
+                  <span
+                    class="text-light-primary dark:text-dark-primary border-b-4 border-light-primary dark:border-dark-primary pb-1"
+                    >Saya</span
+                  >
+                </h2>
+
+                <div class="flex flex-col gap-4 max-w-prose">
+                  <p
+                    class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  >
+                    Saya Qurrah A'Yuni Al-Habibah, mahasiswa aktif Semester 3 Program Studi Sistem
+                    Informasi. Saya senang menghubungkan kebutuhan pengguna dengan
+                    solusi teknologi yang terstruktur.
+                  </p>
+                  <p
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  >
+                    Selama masa perkuliahan, saya mendalami pemodelan proses
+                    bisnis, manajemen basis data relasional, serta perancangan
+                    antarmuka web responsif untuk tugas kuliah dan kegiatan
+                    organisasi kampus.
+                  </p>
+                </div>
+
+                <!-- 3 Metrics -->
+                <div class="grid grid-cols-3 gap-6 w-full max-w-md pt-2">
+                  <div class="flex flex-col gap-1">
+                    <span
+                      class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums"
+                      >Sem. 3</span
+                    >
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      >Status Kuliah</span
+                    >
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <span
+                      class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums"
+                      >3.85</span
+                    >
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      >IPK Sementara</span
+                    >
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <span
+                      class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums"
+                      >Jombang</span
+                    >
+                    <span
+                      class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      >Domisili</span
+                    >
+                  </div>
+                </div>
+
+                <div class="pt-2">
+                  <a
+                    href="#kontak"
+                    class="inline-flex items-center justify-center gap-2 rounded-full border border-light-primary dark:border-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-6 py-3 text-light-primary dark:text-dark-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container/40 dark:hover:bg-dark-secondary-container/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-surface"
+                  >
+                    <i
+                      class="fa-solid fa-envelope text-sm"
+                      aria-hidden="true"
+                    ></i>
+                    <span class="font-body text-label-lg">Hubungi Saya</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Latar Belakang Section -->
+        <!-- <section
+          id="latar-belakang"
+          class="px-page-margin py-section bg-light-surface-container-low/60 dark:bg-dark-surface-container-low/60 border-y border-light-outline-variant/25 dark:border-dark-outline-variant/30"
+        >
+          <div class="mx-auto max-w-6xl">
+            <div class="flex flex-col items-center text-center gap-3 mb-12">
+              <h2
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+              >
+                Latar
+                <span
+                  class="text-light-primary dark:text-dark-primary border-b-4 border-light-primary dark:border-dark-primary pb-1"
+                  >Belakang</span
+                >
+              </h2>
+              <p
+                class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty"
+              >
+                Ringkasan riwayat pendidikan, peran kampus, dan pengalaman
+                organisasi selama menempuh studi Sistem Informasi.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+              <div class="lg:col-span-4 flex flex-col gap-6">
+                <article
+                  class="flex flex-col gap-2 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container p-6 border border-light-outline-variant/30 dark:border-dark-outline-variant/40 shadow-sm transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5"
+                >
+                  <header class="flex flex-col gap-1">
+                    <h3
+                      class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    >
+                      S1 Sistem Informasi
+                    </h3>
+                    <p
+                      class="font-body text-label-md text-light-primary dark:text-dark-primary"
+                    >
+                      Universitas Hasyim Asy'ari • 2024 – Kini
+                    </p>
+                  </header>
+                  <p
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  >
+                    Mendalami mata kuliah Analisis Sistem, Basis Data
+                    Relasional, dan Pemrograman Web.
+                  </p>
+                </article>
+
+                <article
+                  class="flex flex-col gap-2 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container p-6 border border-light-outline-variant/30 dark:border-dark-outline-variant/40 shadow-sm transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5"
+                >
+                  <header class="flex flex-col gap-1">
+                    <h3
+                      class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    >
+                      MA Manbaul Ulum Kambul
+                    </h3>
+                    <p
+                      class="font-body text-label-md text-light-primary dark:text-dark-primary"
+                    >
+                      Himpunan Mahasiswa SI • 2025 – Kini
+                    </p>
+                  </header>
+                  <p
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  >
+                    Membantu penyusunan materi pengenalan web dan dokumentasi
+                    kegiatan akademik.
+                  </p>
+                </article>
+              </div>
+
+              
+              <div
+                class="lg:col-span-4 flex flex-col items-center justify-center gap-3"
+              >
+                <div
+                  class="h-80 w-60 overflow-hidden rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/30 dark:border-dark-outline-variant/40 shadow-sm p-2"
+                >
+                  <img
+                    src="./foto1.jpeg"
+                    alt="Foto Ayuni dalam perjalanan akademik Sistem Informasi"
+                    class="h-full w-full object-cover object-center rounded-lg"
+                  />
+                </div>
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container px-4 py-1.5 border border-light-outline-variant/40 dark:border-dark-outline-variant/50 text-light-primary dark:text-dark-primary shadow-sm"
+                >
+                  <span class="font-body text-label-md"
+                    >Semester 3 • Sistem Informasi</span
+                  >
+                </span>
+              </div>
+
+              <div class="lg:col-span-4 flex flex-col gap-6">
+                <article
+                  class="flex flex-col gap-2 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container p-6 border border-light-outline-variant/30 dark:border-dark-outline-variant/40 shadow-sm transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5"
+                >
+                  <header class="flex flex-col gap-1">
+                    <h3
+                      class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    >
+                      Asisten Praktikum Dasar
+                    </h3>
+                    <p
+                      class="font-body text-label-md text-light-primary dark:text-dark-primary"
+                    >
+                      Lab Komputer Fakultas • 2025 – Kini
+                    </p>
+                  </header>
+                  <p
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  >
+                    Mendampingi mahasiswa baru dalam praktikum logika
+                    pemrograman dan SQL dasar.
+                  </p>
+                </article>
+
+                <article
+                  class="flex flex-col gap-2 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container p-6 border border-light-outline-variant/30 dark:border-dark-outline-variant/40 shadow-sm transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5"
+                >
+                  <header class="flex flex-col gap-1">
+                    <h3
+                      class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    >
+                      SMA Negeri 4 Bandung
+                    </h3>
+                    <p
+                      class="font-body text-label-md text-light-primary dark:text-dark-primary"
+                    >
+                      Jurusan MIPA • 2021 – 2024
+                    </p>
+                  </header>
+                  <p
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  >
+                    Aktif di kelompok studi informatika dan karya ilmiah remaja
+                    tingkat sekolah.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section> -->
+
+        <!-- Contact Section -->
+        <section id="kontak" class="px-page-margin py-section">
+          <div class="mx-auto max-w-6xl">
+            <div
+              class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container p-8 md:p-10 border border-light-outline-variant/40 dark:border-dark-outline-variant/50 shadow-sm"
+            >
+              <div class="flex flex-col gap-8">
+                <div class="flex flex-col items-center text-center gap-3">
+                  <h2
+                    class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                  >
+                    Kontak
+                    <span
+                      class="text-light-primary dark:text-dark-primary border-b-4 border-light-primary dark:border-dark-primary pb-1"
+                      >Saya</span
+                    >
+                  </h2>
+                  <p
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty pt-1"
+                  >
+                    Terbuka untuk diskusi tugas mata kuliah, kerja kelompok,
+                    maupun pertukaran informasi seputar Sistem Informasi.
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <!-- Email Card + Copy Action -->
+                  <div
+                    class="flex items-center justify-between gap-3 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high p-4 border border-light-outline-variant/40 dark:border-dark-outline-variant/50 transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-secondary-container/25 dark:hover:bg-dark-secondary-container/25"
+                  >
+                    <a
+                      id="contact-email-link"
+                      href="https://mailto:Ayuni18277@gmail.com"
+                      target="_blank"
+                      class="flex items-center gap-4 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-md"
+                    >
+                      <span
+                        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-light-secondary-container/60 dark:bg-dark-secondary-container/60 text-light-primary dark:text-dark-primary"
+                      >
+                        <i
+                          class="fa-solid fa-envelope text-lg"
+                          aria-hidden="true"
+                        ></i>
+                      </span>
+                      <div class="flex flex-col min-w-0">
+                        <h3
+                          class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface"
+                        >
+                          Email
+                        </h3>
+                        <p
+                          id="contact-email-display"
+                          class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate"
+                        >
+                          Ayuni18277@gmail.com
+                        </p>
+                      </div>
+                    </a>
+
+                    <button
+                      id="copy-email-btn"
+                      type="button"
+                      data-email="ayuni@gmail.com"
+                      aria-label="Salin alamat email"
+                      class="inline-flex items-center gap-1.5 shrink-0 rounded-full border border-light-outline-variant/50 dark:border-dark-outline-variant/60 bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-1.5 font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+                    >
+                      <i
+                        id="copy-icon-default"
+                        class="fa-solid fa-copy text-xs"
+                        aria-hidden="true"
+                      ></i>
+                      <i
+                        id="copy-icon-done"
+                        class="hidden fa-solid fa-check text-xs text-light-primary dark:text-dark-primary"
+                        aria-hidden="true"
+                      ></i>
+                      <span id="copy-email-label">Salin</span>
+                    </button>
+                  </div>
+
+                  <!-- WhatsApp Card -->
+                  <a
+                    id="contact-wa-link"
+                    href="https://wa.me/6285977214572"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between gap-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high p-4 border border-light-outline-variant/40 dark:border-dark-outline-variant/50 transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-secondary-container/25 dark:hover:bg-dark-secondary-container/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+                  >
+                    <div class="flex items-center gap-4 min-w-0">
+                      <span
+                        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-light-secondary-container/60 dark:bg-dark-secondary-container/60 text-light-primary dark:text-dark-primary"
+                      >
+                        <i
+                          class="fa-brands fa-whatsapp text-xl"
+                          aria-hidden="true"
+                        ></i>
+                      </span>
+                      <div class="flex flex-col min-w-0">
+                        <h3
+                          class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface"
+                        >
+                          WhatsApp
+                        </h3>
+                        <p
+                          class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate"
+                        >
+                          +62 859-7721-4572
+                        </p>
+                      </div>
+                    </div>
+                    <i
+                      class="fa-solid fa-up-right-from-square text-xs text-light-outline dark:text-dark-outline shrink-0"
+                      aria-hidden="true"
+                    ></i>
+                  </a>
+
+                  <!-- Instagram Card -->
+                  <a
+                    id="contact-ig-link"
+                    href="https://instagram.com/ayuni18007"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between gap-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high p-4 border border-light-outline-variant/40 dark:border-dark-outline-variant/50 transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-secondary-container/25 dark:hover:bg-dark-secondary-container/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+                  >
+                    <div class="flex items-center gap-4 min-w-0">
+                      <span
+                        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-light-secondary-container/60 dark:bg-dark-secondary-container/60 text-light-primary dark:text-dark-primary"
+                      >
+                        <i
+                          class="fa-brands fa-instagram text-xl"
+                          aria-hidden="true"
+                        ></i>
+                      </span>
+                      <div class="flex flex-col min-w-0">
+                        <h3
+                          class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface"
+                        >
+                          Instagram
+                        </h3>
+                        <p
+                          class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate"
+                        >
+                          @ayuni18007
+                        </p>
+                      </div>
+                    </div>
+                    <i
+                      class="fa-solid fa-up-right-from-square text-xs text-light-outline dark:text-dark-outline shrink-0"
+                      aria-hidden="true"
+                    ></i>
+                  </a>
+
+                  <!-- Alamat Card -->
+                  <div
+                    class="flex items-center gap-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high p-4 border border-light-outline-variant/40 dark:border-dark-outline-variant/50"
+                  >
+                    <span
+                      class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-light-secondary-container/60 dark:bg-dark-secondary-container/60 text-light-primary dark:text-dark-primary"
+                    >
+                      <i
+                        class="fa-solid fa-location-dot text-lg"
+                        aria-hidden="true"
+                      ></i>
+                    </span>
+                    <div class="flex flex-col min-w-0">
+                      <h3
+                        class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface"
+                      >
+                        Alamat
+                      </h3>
+                      <p
+                        class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      >
+                        Jombang, Jawa Timur
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer
+        class="px-page-margin py-6 border-t border-light-outline-variant/30 dark:border-dark-outline-variant/40 bg-light-surface dark:bg-dark-surface relative z-10"
+      >
+        <div
+          class="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"
+        >
+          <p
+            class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            © 2026 Ayuni • Mahasiswa S1 Sistem Informasi
+          </p>
+          <p
+            class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            Dibuat untuk tugas mata kuliah Pemrograman Web Responsif
+          </p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

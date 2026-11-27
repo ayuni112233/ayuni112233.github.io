@@ -1,0 +1,27 @@
+{
+  "name": "ayuni",
+  "version": "1.0.0",
+  "description": "Profil Mahasiswa Sistem Informasi — Ayuni (HTML, JavaScript, dan Tailwind CSS lokal tanpa CDN)",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./css/output.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./css/output.css --minify"
+  },
+  "keywords": [
+    "portfolio",
+    "html",
+    "javascript",
+    "tailwindcss"
+  ],
+  "author": "Ayuni",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@fontsource/alatsi": "^5.3.0",
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/source-code-pro": "^5.3.1",
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/forms": "^0.5.11",
+    "tailwindcss": "^4.3.5"
+  }
+}
